@@ -993,15 +993,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f"
 
 [[package]]
-name = "saveweb"
-version = "0.11.11"
-dependencies = [
- "chrono",
- "clap",
- "regex",
-]
-
-[[package]]
 name = "serde"
 version = "1.0.229"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1285,7 +1276,7 @@ dependencies = [
 
 [[package]]
 name = "webapp_post_build"
-version = "0.11.11"
+version = "0.11.13"
 dependencies = [
  "clap",
  "pulldown-cmark",
@@ -1296,7 +1287,7 @@ dependencies = [
 
 [[package]]
 name = "webui"
-version = "0.11.11"
+version = "0.11.13"
 dependencies = [
  "async-std",
  "chrono",
@@ -1314,27 +1305,14 @@ dependencies = [
  "wasm-bindgen-futures",
  "wasm-logger",
  "web-sys",
- "webui_procs 0.10.5",
+ "webui_procs",
 ]
 
 [[package]]
 name = "webui_procs"
-version = "0.10.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "338fdef3aaa38e5a5d4d1accdf01ccac506f611f1e6830d85c1d8214f439a7fa"
-
-[[package]]
-name = "webui_procs"
-version = "0.11.11"
+version = "0.11.13"
 dependencies = [
  "serde_json",
-]
-
-[[package]]
-name = "webuisave"
-version = "0.11.11"
-dependencies = [
- "clap",
 ]
 
 [[package]]

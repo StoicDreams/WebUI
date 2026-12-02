@@ -1,9 +1,0 @@
-[package]
-name = "saveweb"
-version = "0.11.13" #syncwebui
-edition = "2024"
-
-[dependencies]
-clap = { version = "4.0", features = ["derive"] }
-chrono = "0.4"
-regex = "1"

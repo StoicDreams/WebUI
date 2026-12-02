@@ -1,6 +1,6 @@
 [package]
 name = "webui"
-version = "0.11.13" #syncwebui
+version = "0.11.14" #syncwebui
 edition = "2024"
 description = "`early development` Website UI framework and component library for quickly building websites with native support for consistent UI standardization."
 keywords = ["webassembly", "ui"]
@@ -22,7 +22,8 @@ tauri = []
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
 [dependencies]
-webui_procs = "0.10"                                        # { path = "../webui_procs" }
+# This workspace's webui_procs, published with webui at the same version (IncrementVersion.ps1 keeps it)
+webui_procs = { path = "../webui_procs", version = "0.11.13" }
 web-sys = "0.3"
 js-sys = "0.3"
 wasm-bindgen = "0.2"

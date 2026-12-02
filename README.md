@@ -1,6 +1,6 @@
 # Web UI Workspace - Stoic Dreams
 
-[WebUI Version: 0.11.13](https://github.com/StoicDreams/WebUI)
+[WebUI Version: 0.11.14](https://github.com/StoicDreams/WebUI)
 
 [View Demo and Doc Site - webui.stoicdreams.com](https://webui.stoicdreams.com) (source: [github.com/StoicDreams/WebUIWeb](https://github.com/StoicDreams/WebUIWeb))
 
@@ -118,61 +118,28 @@ Run `trunk serve --open` from your UI project root (e.g. `webapp`) to run your s
 trunk serve --open
 ```
 
-### Increment Versions after updates
+### Versions
 
-If a major or minor release update is required, then first manually apply the version update to `webui/Cargo.toml`, making sure to reset lower versions to 0.
-
-Run this script to increment the patch version and apply the new version to any references / docs.
+`webui_procs` has its own version, and `webui` and `webapp_post_build` share another. `PowerShell/Publish.ps1` increments only the ones a commit changes: `webui_procs` when files in `webui_procs/` change, and `webui` for any other code. To increment one by hand (the patch, or `-minor` or `-major`), from the workspace root:
 
 ```powershell
-# From the workspace root folder
-./PowerShell/IncrementVersion.ps1
+./PowerShell/IncrementVersion.ps1 -Crates webui
+./PowerShell/IncrementVersion.ps1 -Crates webui_procs
 ```
 
 ### Publish Latest Updates to [crates.io](https://crates.io/crates/webui/)
 
-First, commit any changes to Git.
+Commit first, then publish each crate whose version isn't on crates.io yet, `webui_procs` before `webui`. The Publish page in this repository's Task Proxy pages (`.taskproxy/`) has the steps.
 
-Then, run the publish command from the `webui` folder to publish.
+### Before each commit
 
-```bash
-# From the webui folder
-cargo publish
-```
-
-### Web UI Save and Publish
-
-This console app provides a single command to:
-
-- Run the tests, format, update, and build
-- Increment the Patch version for webui (with `-c`)
-- Install the local `webui`
-- Commit changes and push to GitHub (with `-c`)
-- Publish `webui_procs` and `webui` to crates.io (with `-c` and `--publish`)
-
-Install the `webuisave` script
+`PowerShell/Publish.ps1` prepares a commit: it updates the Rust dependencies, formats the code, builds and runs the tests, increments the version, and installs `webui` and `webapp_post_build` from this copy. Task Proxy's Git Controller runs it before every commit (Run Before Commit), and it can be run by hand from the workspace root:
 
 ```bash
-# From the workspace root folder
-cargo install --path webuisave
+pwsh ./PowerShell/Publish.ps1
 ```
 
-Run the script whenever you're ready to save and publish updates.
-
-```bash
-# From the workspace root folder
-webuisave -c "Your commit message"
-```
-
-```bash
-# Increment minor version
-webuisave -c "Your commit message" --minor
-```
-
-```bash
-# Increment major version
-webuisave -c "Your commit message" --major
-```
+`-Version minor` or `-Version major` changes which part of the version goes up, and `-DryRun` only says what would run.
 
 ## Website
 
@@ -194,6 +161,6 @@ The Web UI website, [webui.stoicdreams.com](https://webui.stoicdreams.com), is i
 Licensed under either of, at your option:
 
 - the MIT License ([LICENSE-MIT](LICENSE-MIT))
-- the Apache License, Version 0.11.13 ([LICENSE-APACHE](LICENSE-APACHE))
+- the Apache License, Version 2.0 ([LICENSE-APACHE](LICENSE-APACHE))
 
 Unless you say otherwise, any contribution you submit for inclusion in this work, as defined in the Apache-2.0 license, is dual licensed as above, without any additional terms or conditions.
