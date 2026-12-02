@@ -1,6 +1,6 @@
 # Web UI
 
-[WebUI Version: 0.11.12](https://github.com/StoicDreams/WebUI)
+[WebUI Version: 0.11.13](https://github.com/StoicDreams/WebUI)
 
 [View Demo and Doc Site - webui.stoicdreams.com](https://webui.stoicdreams.com)
 
@@ -88,10 +88,10 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
-webui = "0.11.12"
+webui = "0.11.13"
 # Customize with specific feature flags (pages is included by default)
-# webui = { version = "0.11.12", features = ["tauri"] }
-# webui = { version = "0.11.12", default-features = false }
+# webui = { version = "0.11.13", features = ["tauri"] }
+# webui = { version = "0.11.13", default-features = false }
 # Use the direct GitHub reference if you want bleeding edge updates
 # webui = { git = "https://github.com/StoicDreams/WebUI", branch = "main" }
 ```
@@ -145,4 +145,9 @@ trunk serve --open
 
 ## License
 
-[MIT](LICENSE)
+Licensed under either of, at your option:
+
+- the MIT License ([LICENSE-MIT](../LICENSE-MIT))
+- the Apache License, Version 0.11.13 ([LICENSE-APACHE](../LICENSE-APACHE))
+
+Unless you say otherwise, any contribution you submit for inclusion in this work, as defined in the Apache-2.0 license, is dual licensed as above, without any additional terms or conditions.

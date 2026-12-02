@@ -1,6 +1,6 @@
 # Web UI Workspace - Stoic Dreams
 
-[WebUI Version: 0.11.12](https://github.com/StoicDreams/WebUI)
+[WebUI Version: 0.11.13](https://github.com/StoicDreams/WebUI)
 
 [View Demo and Doc Site - webui.stoicdreams.com](https://webui.stoicdreams.com) (source: [github.com/StoicDreams/WebUIWeb](https://github.com/StoicDreams/WebUIWeb))
 
@@ -191,4 +191,9 @@ The Web UI website, [webui.stoicdreams.com](https://webui.stoicdreams.com), is i
 
 ## License
 
-[MIT](LICENSE)
+Licensed under either of, at your option:
+
+- the MIT License ([LICENSE-MIT](LICENSE-MIT))
+- the Apache License, Version 0.11.13 ([LICENSE-APACHE](LICENSE-APACHE))
+
+Unless you say otherwise, any contribution you submit for inclusion in this work, as defined in the Apache-2.0 license, is dual licensed as above, without any additional terms or conditions.
