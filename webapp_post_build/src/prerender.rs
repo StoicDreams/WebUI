@@ -49,7 +49,10 @@ static RX_HEADER_SUBTITLE: LazyLock<Regex> = LazyLock::new(|| {
 });
 // Must not match <webui-app-config>, which comes first in index.html.
 static RX_TRUNK_LINE: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"(?im)^[ \t]*<(?:link|script)\b[^>]*\bdata-trunk\b[^>]*>(?:\s*</script>)?[ \t]*\r?\n").unwrap()
+    Regex::new(
+        r"(?im)^[ \t]*<(?:link|script)\b[^>]*\bdata-trunk\b[^>]*>(?:\s*</script>)?[ \t]*\r?\n",
+    )
+    .unwrap()
 });
 static RX_ASSET_TAG: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"(?is)<(?:link|script)\b[^>]*>").unwrap());
@@ -76,8 +79,8 @@ pub fn render_site(
     pages_dir: &Path,
     wc: &Path,
 ) -> Result<Vec<(String, PathBuf, String)>, String> {
-    let origin = site_origin(index)
-        .ok_or("index.html has no og:url to build page addresses from")?;
+    let origin =
+        site_origin(index).ok_or("index.html has no og:url to build page addresses from")?;
     let tokens = data_tokens(config, &origin);
     // The app fills in placeholders such as the footer's "About {APP_NAME}" when it loads. Fill them in for crawlers.
     let index = replace_tokens(index, &tokens);
@@ -178,8 +181,12 @@ pub fn run(stage: &Path) -> usize {
 ///
 /// The folder is emptied first, so pages that were removed lose their file too. Returns the number of pages written.
 pub fn generate(webapp: &Path) -> Result<usize, String> {
-    let index = fs::read_to_string(webapp.join("index.html"))
-        .map_err(|err| format!("could not read {}: {err}", webapp.join("index.html").display()))?;
+    let index = fs::read_to_string(webapp.join("index.html")).map_err(|err| {
+        format!(
+            "could not read {}: {err}",
+            webapp.join("index.html").display()
+        )
+    })?;
     let shell = versioned_assets(&without_trunk_links(&index), webapp);
     let root_files = webapp.join("root_files");
     let config_bytes = fs::read(root_files.join("appConfig.json")).unwrap_or_default();
@@ -187,7 +194,8 @@ pub fn generate(webapp: &Path) -> Result<usize, String> {
     let pages = render_site(&shell, &config, &webapp.join("d"), &webapp.join("wc"))?;
     let out = webapp.join(PAGES_DIR);
     if out.exists() {
-        fs::remove_dir_all(&out).map_err(|err| format!("could not empty {}: {err}", out.display()))?;
+        fs::remove_dir_all(&out)
+            .map_err(|err| format!("could not empty {}: {err}", out.display()))?;
     }
     let mut written = 0;
     for (route, file, html) in &pages {
@@ -286,7 +294,7 @@ fn site_file(webapp: &Path, path: &str) -> Option<PathBuf> {
         .find(|file| file.is_file())
 }
 
-fn read_json(file: &Path) -> Value {
+pub(crate) fn read_json(file: &Path) -> Value {
     fs::read_to_string(file)
         .ok()
         .and_then(|text| serde_json::from_str(text.trim_start_matches('\u{feff}')).ok())
@@ -301,7 +309,7 @@ pub fn site_origin(index: &str) -> Option<String> {
     Some(format!("{}://{}", rest.0, host))
 }
 
-fn markdown_files(dir: &Path) -> Vec<PathBuf> {
+pub(crate) fn markdown_files(dir: &Path) -> Vec<PathBuf> {
     let mut files = Vec::new();
     let Ok(entries) = fs::read_dir(dir) else {
         return files;
@@ -496,7 +504,7 @@ fn shorten(text: &str, max: usize) -> String {
     format!("{}…", cut.trim_end_matches([',', '.', ';', ':', ' ']))
 }
 
-fn decode_entities(text: &str) -> String {
+pub(crate) fn decode_entities(text: &str) -> String {
     text.replace("&quot;", "\"")
         .replace("&#39;", "'")
         .replace("&#x27;", "'")
@@ -867,13 +875,28 @@ First paragraph that would otherwise become the description."#;
         let html = r#"<base href="/" /><link href="css/app.min.css" rel="stylesheet" /><script type="module" src="/main.js"></script><link href="Logo.svg" rel="icon" /><a href="/about">About</a><img src="https://x.com/a.png" /><link href="missing.css" /><webui-app-config src="Logo.svg"></webui-app-config>"#;
         let out = versioned_assets(html, &dir);
         let _ = fs::remove_dir_all(&dir);
-        assert!(out.contains(&format!(r#"href="css/app.min.css?v={}""#, file_version(b"a"))), "{out}");
-        assert!(out.contains(&format!(r#"src="/main.js?v={}""#, file_version(b"b"))), "{out}");
-        assert!(out.contains(&format!(r#"href="Logo.svg?v={}""#, file_version(b"c"))), "{out}");
+        assert!(
+            out.contains(&format!(
+                r#"href="css/app.min.css?v={}""#,
+                file_version(b"a")
+            )),
+            "{out}"
+        );
+        assert!(
+            out.contains(&format!(r#"src="/main.js?v={}""#, file_version(b"b"))),
+            "{out}"
+        );
+        assert!(
+            out.contains(&format!(r#"href="Logo.svg?v={}""#, file_version(b"c"))),
+            "{out}"
+        );
         assert!(out.contains(r#"<base href="/" />"#), "{out}");
         assert!(out.contains(r#"href="/about""#), "{out}");
         assert!(out.contains(r#"src="https://x.com/a.png""#), "{out}");
         assert!(out.contains(r#"href="missing.css""#), "{out}");
-        assert!(out.contains(r#"<webui-app-config src="Logo.svg">"#), "{out}");
+        assert!(
+            out.contains(r#"<webui-app-config src="Logo.svg">"#),
+            "{out}"
+        );
     }
 }

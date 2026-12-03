@@ -5,6 +5,7 @@ use std::path::Path;
 mod main_wasm;
 mod preload;
 mod prerender;
+mod search_index;
 
 #[derive(Parser, Debug)]
 struct Args {
@@ -20,13 +21,36 @@ enum Command {
         #[arg(default_value = ".")]
         webapp: String,
     },
+    /// Write the site's search index, root_files/search-index.json, which webui-site-search searches, to commit with
+    /// the site.
+    SearchIndex {
+        /// The site's webapp folder.
+        #[arg(default_value = ".")]
+        webapp: String,
+    },
 }
 
 fn main() {
     let args = Args::parse();
+    if let Some(Command::SearchIndex { webapp }) = &args.command {
+        match search_index::generate(Path::new(webapp)) {
+            Ok(count) => println!(
+                "Search index: wrote {count} passages to {webapp}/{}",
+                search_index::INDEX_FILE
+            ),
+            Err(err) => {
+                eprintln!("Search index failed: {err}");
+                std::process::exit(1);
+            }
+        }
+        return;
+    }
     if let Some(Command::Prerender { webapp }) = args.command {
         match prerender::generate(Path::new(&webapp)) {
-            Ok(count) => println!("Prerender: wrote {count} pages to {webapp}/{}", prerender::PAGES_DIR),
+            Ok(count) => println!(
+                "Prerender: wrote {count} pages to {webapp}/{}",
+                prerender::PAGES_DIR
+            ),
             Err(err) => {
                 eprintln!("Prerender failed: {err}");
                 std::process::exit(1);
