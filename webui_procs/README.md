@@ -1,6 +1,6 @@
 # Web UI
 
-[WebUI Version: 0.11.15](https://github.com/StoicDreams/WebUI)
+[WebUI Version: 0.11.16](https://github.com/StoicDreams/WebUI)
 
 [View Demo and Doc Site - webui.stoicdreams.com](https://webui.stoicdreams.com)
 
@@ -104,11 +104,11 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
-webui = "0.11.15"
+webui = "0.11.16"
 # Customize with specific feature flags (pages is included by default)
-# webui = { version = "0.11.15", default-features = false }
-# webui = { version = "0.11.15", features = ["all"] }
-# webui = { version = "0.11.15", features = ["myfi", "pages"] }
+# webui = { version = "0.11.16", default-features = false }
+# webui = { version = "0.11.16", features = ["all"] }
+# webui = { version = "0.11.16", features = ["myfi", "pages"] }
 # Use the direct GitHub reference if you want bleeding edge updates
 # webui = { git = "https://github.com/StoicDreams/WebUI", branch = "main" }
 ```

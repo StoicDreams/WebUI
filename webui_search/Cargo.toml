@@ -1,0 +1,23 @@
+[package]
+name = "webui_search"
+version = "0.11.14" #syncwebui
+edition = "2024"
+description = "Turns text into meaning vectors with a small static embedding model, the same way at publish time (webapp_post_build) and in the browser (webui-site-search)."
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/StoicDreams/WebUI"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[features]
+# The browser build, for webui-site-search: wasm-pack build --release --target web -- --features wasm
+wasm = ["dep:wasm-bindgen"]
+
+[dependencies]
+unicode-general-category = "1"
+unicode-normalization = "0.1"
+wasm-bindgen = { version = "0.2", optional = true }
+
+[dev-dependencies]
+serde_json = "1"
