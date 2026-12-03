@@ -4,7 +4,6 @@ members = [
     "webui_procs",
     "webui",
     "webapp_post_build",
-    "webui_search",
 ]
 resolver = "3"
 

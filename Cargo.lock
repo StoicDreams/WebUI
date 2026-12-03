@@ -1098,12 +1098,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "tinyvec"
-version = "1.13.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fd3ca314f692efd6c868f8408f53fe444634a845f96c028b97d35f6a1f79f0ee"
-
-[[package]]
 name = "tokio"
 version = "1.54.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1155,25 +1149,10 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "357cc3acc6a036009fd6c973ed009037c732d60d0b4f6c673e9041497482a28f"
 
 [[package]]
-name = "unicode-general-category"
-version = "1.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0b993bddc193ae5bd0d623b49ec06ac3e9312875fdae725a975c51db1cc1677f"
-
-[[package]]
 name = "unicode-ident"
 version = "1.0.27"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563"
-
-[[package]]
-name = "unicode-normalization"
-version = "0.1.26"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "75cd3fb03d5288b3ba9a1ee103ac7e9cbb59f0b03d64f8ddfcc04dd42758a85d"
-dependencies = [
- "tinyvec",
-]
 
 [[package]]
 name = "utf8parse"
@@ -1297,7 +1276,7 @@ dependencies = [
 
 [[package]]
 name = "webapp_post_build"
-version = "0.11.15"
+version = "0.11.16"
 dependencies = [
  "clap",
  "pulldown-cmark",
@@ -1308,7 +1287,7 @@ dependencies = [
 
 [[package]]
 name = "webui"
-version = "0.11.15"
+version = "0.11.16"
 dependencies = [
  "async-std",
  "chrono",
@@ -1334,16 +1313,6 @@ name = "webui_procs"
 version = "0.11.13"
 dependencies = [
  "serde_json",
-]
-
-[[package]]
-name = "webui_search"
-version = "0.11.14"
-dependencies = [
- "serde_json",
- "unicode-general-category",
- "unicode-normalization",
- "wasm-bindgen",
 ]
 
 [[package]]
