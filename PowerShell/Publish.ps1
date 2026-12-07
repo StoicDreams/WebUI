@@ -52,6 +52,30 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 
+# A Publish that fails leaves everything it printed in .logs (which git ignores), so the failure can be read after the
+# terminal is gone. Each Publish starts by clearing the logs before it, and one that passes leaves none.
+$publishLogs = Join-Path (Split-Path $PSScriptRoot -Parent) '.logs'
+if (Test-Path -LiteralPath $publishLogs) { Get-ChildItem -LiteralPath $publishLogs -Force | Remove-Item -Recurse -Force }
+$null = New-Item -ItemType Directory -Force -Path $publishLogs
+$publishLog = Join-Path $publishLogs ('publish-{0:yyyy-MM-dd-HHmmss}.log' -f (Get-Date))
+$null = Start-Transcript -LiteralPath $publishLog -UseMinimalHeader
+# While the log is kept, PowerShell takes what programs print to stderr (cargo's progress, git's notes) for errors
+# and shows it red. Show it plain; a real failure stops at the trap, which shows red again.
+$publishErrorStyle = $PSStyle.Formatting.Error
+$PSStyle.Formatting.Error = ''
+trap {
+    $PSStyle.Formatting.Error = $publishErrorStyle
+    $null = Stop-Transcript
+    Add-Content -LiteralPath $publishLog -Value ($_ | Out-String)
+    Write-Host "Publish failed. What it printed is in $publishLog" -ForegroundColor Red
+    break
+}
+function Complete-PublishLog {
+    $PSStyle.Formatting.Error = $publishErrorStyle
+    $null = Stop-Transcript
+    Remove-Item -LiteralPath $publishLog -Force -ErrorAction SilentlyContinue
+}
+
 # Some steps clear the screen when they start (IncrementVersion.ps1 does), which would hide what the earlier steps did.
 function Clear-Host { }
 
@@ -97,6 +121,7 @@ $changes = @(Get-CodeChanges)
 $changes | ForEach-Object { Write-Host "  $_" -ForegroundColor DarkGray }
 if (-not $All -and -not $changes.Count) {
     Write-Host 'No code changed, so no version change.' -ForegroundColor Yellow
+    Complete-PublishLog
     Write-Host 'Ready to commit.' -ForegroundColor Green
     return
 }
@@ -133,4 +158,5 @@ if (-not $SkipInstall) {
     Invoke-Check 'Install webui from this copy' { cargo install --path webui --features all --locked }
     Invoke-Check 'Install webapp_post_build from this copy' { cargo install --path webapp_post_build --locked }
 }
+Complete-PublishLog
 Write-Host 'Ready to commit.' -ForegroundColor Green

@@ -10,3 +10,5 @@ pkg
 # Ignore Legacy Files
 .legacy
 
+# What a failed Publish printed (PowerShell/Publish.ps1)
+/.logs/
