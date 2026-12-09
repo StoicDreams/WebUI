@@ -91,7 +91,9 @@ function Invoke-Check([string]$Name, [scriptblock]$Command) {
     Push-Location $root
     try {
         $global:LASTEXITCODE = 0
-        & $Command
+        # (Its errors are read with its output, as text: a program's stderr run in a script block was written to the
+        # log twice, 2026-12-08)
+        & ([scriptblock]::Create("$Command 2>&1")) | ForEach-Object { "$_" } | Out-Host
         if ($LASTEXITCODE) { throw "$Name failed with exit code $LASTEXITCODE." }
     }
     finally {
