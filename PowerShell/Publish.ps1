@@ -88,7 +88,9 @@ if (-not (Get-Command cargo -CommandType Application -ErrorAction SilentlyContin
 function Invoke-Check([string]$Name, [scriptblock]$Command) {
     Write-Host "== $Name" -ForegroundColor Cyan
     if ($DryRun) { return }
-    Push-Location $root
+    # (Back with Set-Location -LiteralPath: Pop-Location reads [ ] in a folder's name as a wildcard, 2026-12-10)
+    $startedIn = (Get-Location).ProviderPath
+    Set-Location -LiteralPath $root
     try {
         $global:LASTEXITCODE = 0
         # (Its errors are read with its output, as text: a program's stderr run in a script block was written to the
@@ -97,7 +99,7 @@ function Invoke-Check([string]$Name, [scriptblock]$Command) {
         if ($LASTEXITCODE) { throw "$Name failed with exit code $LASTEXITCODE." }
     }
     finally {
-        Pop-Location
+        Set-Location -LiteralPath $startedIn
     }
 }
 
@@ -146,9 +148,10 @@ if (-not $SkipIncrementVersion) {
         if ($Version -eq 'major') { $arguments.major = $true }
         if ($Version -eq 'minor') { $arguments.minor = $true }
         $global:LASTEXITCODE = 0
-        Push-Location $root
+        $startedIn = (Get-Location).ProviderPath
+        Set-Location -LiteralPath $root
         try { & (Join-Path $PSScriptRoot 'IncrementVersion.ps1') @arguments }
-        finally { Pop-Location }
+        finally { Set-Location -LiteralPath $startedIn }
         if ($LASTEXITCODE) { throw "Incrementing the version failed with exit code $LASTEXITCODE." }
     }
     # (Cargo.lock names the crates' own versions too: only this updates them, without touching dependencies)
